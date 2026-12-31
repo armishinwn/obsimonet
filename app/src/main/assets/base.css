@@ -1,0 +1,658 @@
+/* ==========================================================================
+   BASE.CSS · Material You para Obsidian · Alan Gael
+   Todo lo de aquí usa los tokens --md-* que genera obsidian_monet.py,
+   así que NO hay colores escritos a mano. Cambia el fondo -> corre el
+   script -> todo se recolorea.
+
+   Índice
+   1. Fuentes, forma, estados y elevación
+   2. Puente: tokens M3 -> variables de Obsidian
+   3. Tipografía (escala M3)
+   4. Interfaz flotante, pestañas, cinta, barra de estado
+   5. Barra lateral y navegación
+   6. Modales, paleta de comandos, menús, tooltips, avisos
+   7. Botones, inputs, toggles, sliders, ajustes
+   8. Contenido: enlaces, tags, callouts, citas, código, tablas, tareas
+   9. Plugins: Calendar, Foodiary, Iconize
+   10. Gráfico, detalles finales, móvil
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. FUENTES, FORMA, ESTADOS Y ELEVACIÓN
+   Se usa body:is(.theme-light,.theme-dark) para ganarle en especificidad
+   a los valores por defecto de Obsidian sin recurrir a !important.
+   ========================================================================== */
+body:is(.theme-light, .theme-dark) {
+
+  /* --- Fuentes (si no están instaladas, cae a la siguiente) ---
+     Brand = títulos / "personalidad"  ·  Plain = texto  ·  Mono = código
+     Si pones una fuente en Ajustes > Apariencia, esa GANA sobre estas. */
+  --md-font-brand: "Google Sans Flex", "Google Sans", "Product Sans", "Outfit", "Roboto Flex", "Roboto", system-ui, sans-serif;
+  --md-font-plain: "Roboto Flex", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --md-font-mono:  "Roboto Mono", "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --font-interface-theme: var(--md-font-plain);
+  --font-text-theme: var(--md-font-plain);
+  --font-monospace-theme: var(--md-font-mono);
+
+  /* Los tamaños de la interfaz (--font-ui-*) NO se tocan a propósito:
+     Obsidian usa valores distintos en móvil y en escritorio, y forzar
+     uno solo hacía que la barra lateral se viera chica en el celular. */
+  --line-height-normal: 1.5;
+  --font-medium: 500;
+  --font-semibold: 600;
+
+  /* --- Forma (escala de formas M3) --- */
+  --md-shape-xs: 4px;
+  --md-shape-sm: 8px;
+  --md-shape-md: 12px;
+  --md-shape-lg: 16px;
+  --md-shape-xl: 28px;
+  --md-shape-full: 999px;
+
+  --radius-s: var(--md-shape-sm);
+  --radius-m: var(--md-shape-md);
+  --radius-l: var(--md-shape-lg);
+  --radius-xl: var(--md-shape-xl);
+  --button-radius: var(--md-shape-full);
+  --input-radius: var(--md-shape-md);
+  --clickable-icon-radius: var(--md-shape-full);
+  --checkbox-radius: 50%;
+  --tag-radius: var(--md-shape-sm);
+  --callout-radius: var(--md-shape-lg);
+  --code-radius: var(--md-shape-md);
+  --modal-radius: var(--md-shape-xl);
+
+  /* --- Capas de estado (hover / foco / presionado / arrastre) --- */
+  --md-state-hover: 8%;
+  --md-state-focus: 10%;
+  --md-state-pressed: 10%;
+  --md-state-drag: 16%;
+
+  /* --- Elevación --- */
+  --md-elev-1: 0 1px 2px color-mix(in srgb, var(--md-shadow) 30%, transparent),
+               0 1px 3px 1px color-mix(in srgb, var(--md-shadow) 15%, transparent);
+  --md-elev-2: 0 1px 2px color-mix(in srgb, var(--md-shadow) 30%, transparent),
+               0 2px 6px 2px color-mix(in srgb, var(--md-shadow) 15%, transparent);
+  --md-elev-3: 0 1px 3px color-mix(in srgb, var(--md-shadow) 30%, transparent),
+               0 4px 8px 3px color-mix(in srgb, var(--md-shadow) 15%, transparent);
+  --shadow-s: var(--md-elev-1);
+  --shadow-l: var(--md-elev-3);
+
+  /* --- Alias semánticos: cambia UNA línea para reasignar un rol ---
+     Ej.: si prefieres la selección más morada, usa --md-primary-container */
+  --md-nav-active-bg: var(--md-secondary-container);
+  --md-nav-active-fg: var(--md-on-secondary-container);
+  --md-table-header-bg: var(--md-primary-container);
+  --md-table-header-fg: var(--md-on-primary-container);
+  --md-code-bg: var(--md-surface-container-high);
+
+  /* Barra de navegación móvil, al estilo del reproductor de Metrolist / Android 16:
+     un contenedor de color intenso (primary-container de la spec 2025), iconos en
+     el tono claro/oscuro que contrasta, y al presionar un círculo del color de
+     acento (como el botón de play). Los --md-bar-* los genera el script. */
+  --md-navbar-bg: var(--md-bar-bg);
+  --md-navbar-indicator: var(--md-bar-accent);
+  --md-navbar-icon: var(--md-bar-fg);
+  --md-navbar-icon-active: var(--md-bar-on-accent);
+  --md-navbar-shadow: 0 6px 16px color-mix(in srgb, var(--md-shadow) 28%, transparent),
+                      0 2px 4px color-mix(in srgb, var(--md-shadow) 18%, transparent);
+}
+
+
+/* ==========================================================================
+   2. PUENTE: TOKENS M3 -> VARIABLES DE OBSIDIAN
+   ========================================================================== */
+body:is(.theme-light, .theme-dark) {
+
+  /* Fondos (de más "base" a más "elevado") */
+  --background-primary: var(--md-surface);
+  --background-primary-alt: var(--md-surface-container-low);
+  --background-secondary: var(--md-surface-container);
+  --background-secondary-alt: var(--md-surface-container-high);
+
+  --background-modifier-hover: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
+  --background-modifier-active-hover: color-mix(in srgb, var(--md-primary) 14%, transparent);
+  --background-modifier-border: transparent;                 /* diseño "sin bordes" */
+  --background-modifier-border-hover: var(--md-outline);
+  --background-modifier-border-focus: var(--md-primary);
+  --background-modifier-form-field: var(--md-surface-container-highest);
+  --background-modifier-error: var(--md-error);
+  --background-modifier-error-hover: color-mix(in srgb, var(--md-error), var(--md-on-error) 8%);
+  --background-modifier-success: var(--md-green);
+  --background-modifier-message: var(--md-inverse-surface);
+  --background-modifier-cover: color-mix(in srgb, var(--md-scrim) 32%, transparent);
+
+  /* Texto */
+  --text-normal: var(--md-on-surface);
+  --text-muted: var(--md-on-surface-variant);
+  --text-faint: color-mix(in srgb, var(--md-on-surface-variant) 65%, transparent);
+  --text-on-accent: var(--md-on-primary);
+  --text-on-accent-inverted: var(--md-primary);
+  --text-accent: var(--md-primary);
+  --text-accent-hover: color-mix(in srgb, var(--md-primary), var(--md-on-surface) 12%);
+  --text-error: var(--md-error);
+  --text-warning: var(--md-orange);
+  --text-success: var(--md-green);
+  --text-selection: color-mix(in srgb, var(--md-primary) 28%, transparent);
+  --text-highlight-bg: color-mix(in srgb, var(--md-tertiary) 35%, transparent);
+
+  /* Acento */
+  --color-accent: var(--md-primary);
+  --color-accent-1: var(--md-primary);
+  --color-accent-2: color-mix(in srgb, var(--md-primary), var(--md-on-primary) 10%);
+  --interactive-accent: var(--md-primary);
+  --interactive-accent-hover: color-mix(in srgb, var(--md-primary), var(--md-on-primary) 8%);
+  --interactive-normal: var(--md-secondary-container);
+  --interactive-hover: color-mix(in srgb, var(--md-secondary-container), var(--md-on-secondary-container) 8%);
+
+  /* Iconos y divisores */
+  --icon-color: var(--md-on-surface-variant);
+  --icon-color-hover: var(--md-on-surface);
+  --icon-color-active: var(--md-primary);
+  --icon-color-focused: var(--md-on-surface);
+  --divider-color: transparent;
+  --divider-color-hover: var(--md-primary);
+  --indentation-guide-color: var(--md-outline-variant);
+  --indentation-guide-color-active: var(--md-outline);
+
+  /* Scrollbars */
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: color-mix(in srgb, var(--md-on-surface) 16%, transparent);
+  --scrollbar-active-thumb-bg: color-mix(in srgb, var(--md-primary) 45%, transparent);
+}
+
+
+/* ==========================================================================
+   3. TIPOGRAFÍA (escala M3 -> encabezados)
+   h1 headline-large · h2 headline-medium · h3 headline-small
+   h4 title-large    · h5 title-medium    · h6 title-small
+   ========================================================================== */
+body:is(.theme-light, .theme-dark) {
+  --h1-font: var(--md-font-brand);  --h1-size: 2em;      --h1-weight: 500; --h1-line-height: 1.25;  --h1-color: var(--md-primary);
+  --h2-font: var(--md-font-brand);  --h2-size: 1.75em;   --h2-weight: 500; --h2-line-height: 1.286; --h2-color: var(--md-primary);
+  --h3-font: var(--md-font-brand);  --h3-size: 1.5em;    --h3-weight: 500; --h3-line-height: 1.333; --h3-color: var(--md-primary);
+  --h4-font: var(--md-font-brand);  --h4-size: 1.375em;  --h4-weight: 500; --h4-line-height: 1.27;  --h4-color: var(--md-secondary);
+  --h5-font: var(--md-font-brand);  --h5-size: 1.125em;  --h5-weight: 500; --h5-line-height: 1.5;   --h5-color: var(--md-secondary);
+  --h6-font: var(--md-font-brand);  --h6-size: 1em;      --h6-weight: 500; --h6-line-height: 1.43;  --h6-color: var(--md-secondary);
+
+  --bold-color: var(--md-on-surface);
+  --bold-weight: 600;
+  --italic-color: var(--md-on-surface);
+  --list-marker-color: var(--md-outline);
+  --list-marker-color-hover: var(--md-primary);
+  --list-marker-color-collapsed: var(--md-primary);
+}
+
+.modal-title,
+.vertical-tab-header-group-title,
+.setting-item-heading .setting-item-name {
+  font-family: var(--md-font-brand);
+}
+
+
+/* ==========================================================================
+   4. INTERFAZ FLOTANTE, PESTAÑAS, CINTA, BARRA DE ESTADO
+   ========================================================================== */
+.view-header {
+  background-color: transparent;
+  border-bottom: none;
+}
+
+body:is(.theme-light, .theme-dark) {
+  /* Pestañas: píldoras tonales */
+  --tab-container-background: var(--md-surface-container);
+  --tab-background-active: var(--md-secondary-container);
+  --tab-text-color: var(--md-on-surface-variant);
+  --tab-text-color-active: var(--md-on-secondary-container);
+  --tab-text-color-focused: var(--md-on-surface-variant);
+  --tab-text-color-focused-active: var(--md-on-secondary-container);
+  --tab-text-color-focused-highlighted: var(--md-primary);
+  --tab-font-weight: 500;
+  --tab-radius: var(--md-shape-full);
+  --tab-radius-active: var(--md-shape-full);
+  --tab-curve: 0px;
+  --tab-outline-width: 0px;
+  --tab-divider-color: transparent;
+
+  /* Cinta, barra de título, barra de estado */
+  --titlebar-background: var(--md-surface-container);
+  --titlebar-background-focused: var(--md-surface-container);
+  --titlebar-text-color: var(--md-on-surface-variant);
+  --titlebar-text-color-focused: var(--md-on-surface);
+  --ribbon-background: var(--md-surface-container);
+  --ribbon-background-collapsed: var(--md-surface);
+  --status-bar-background: var(--md-surface-container);
+  --status-bar-border-width: 0;
+  --status-bar-text-color: var(--md-on-surface-variant);
+  --status-bar-radius: var(--md-shape-lg) 0 0 0;
+}
+
+
+/* ==========================================================================
+   5. BARRA LATERAL Y NAVEGACIÓN
+   ========================================================================== */
+body:is(.theme-light, .theme-dark) {
+  --nav-item-color: var(--md-on-surface-variant);
+  --nav-item-color-hover: var(--md-on-surface);
+  --nav-item-color-active: var(--md-nav-active-fg);
+  --nav-item-color-selected: var(--md-nav-active-fg);
+  --nav-item-color-highlighted: var(--md-primary);
+  --nav-item-background-hover: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
+  --nav-item-background-active: var(--md-nav-active-bg);
+  --nav-item-background-selected: var(--md-nav-active-bg);
+  --nav-item-weight-active: 600;
+  --nav-collapse-icon-color: var(--md-outline);
+  --nav-collapse-icon-color-collapsed: var(--md-outline);
+}
+
+.nav-files-container { padding-inline: 8px; }
+
+.tree-item-self,
+.nav-file-title,
+.nav-folder-title {
+  border-radius: var(--md-shape-full);
+}
+
+.tree-item-self.is-active,
+.nav-file-title.is-active,
+.nav-folder-title.is-active {
+  background-color: var(--md-nav-active-bg);
+  color: var(--md-nav-active-fg);
+  font-weight: 600;
+}
+
+/* Barra lateral de ajustes */
+.vertical-tab-nav-item {
+  border-radius: var(--md-shape-full);
+  padding-inline: 16px;
+}
+.vertical-tab-nav-item.is-active {
+  background-color: var(--md-nav-active-bg);
+  color: var(--md-nav-active-fg);
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   6. MODALES, PALETA DE COMANDOS, MENÚS, TOOLTIPS, AVISOS
+   ========================================================================== */
+body:is(.theme-light, .theme-dark) {
+  --modal-background: var(--md-surface-container-high);
+  --modal-border-width: 0px;
+  --prompt-border-width: 0px;
+}
+
+.modal,
+.prompt {
+  background-color: var(--md-surface-container-high);
+  border: none;
+  border-radius: var(--md-shape-xl);
+  box-shadow: var(--md-elev-3);
+}
+
+.suggestion-item { border-radius: var(--md-shape-lg); }
+.suggestion-item.is-selected {
+  background-color: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.menu {
+  background-color: var(--md-surface-container);
+  border: none;
+  border-radius: var(--md-shape-md);
+  box-shadow: var(--md-elev-2);
+  padding: 8px;
+}
+.menu-item { border-radius: var(--md-shape-sm); }
+.menu-item.selected:not(.is-disabled),
+.menu-item:hover:not(.is-disabled) {
+  background-color: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
+}
+.menu-item.mod-warning { color: var(--md-error); }
+.menu-separator { border-color: var(--md-outline-variant); }
+
+.tooltip {
+  background-color: var(--md-inverse-surface);
+  color: var(--md-inverse-on-surface);
+  border-radius: var(--md-shape-sm);
+  box-shadow: none;
+}
+.tooltip .tooltip-arrow { display: none; }
+
+.notice {
+  background-color: var(--md-inverse-surface);
+  color: var(--md-inverse-on-surface);
+  border-radius: var(--md-shape-md);
+  box-shadow: var(--md-elev-3);
+}
+
+
+/* ==========================================================================
+   7. BOTONES, INPUTS, TOGGLES, SLIDERS, AJUSTES
+   ========================================================================== */
+
+/* Botones tonales (M3 "filled tonal") */
+button:not(.clickable-icon) {
+  background-color: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border: none;
+  box-shadow: none;
+  border-radius: var(--md-shape-full);
+  font-weight: 500;
+  padding-inline: 20px;
+  transition: background-color .15s ease;
+}
+button:not(.clickable-icon):hover {
+  background-color: color-mix(in srgb, var(--md-secondary-container), var(--md-on-secondary-container) var(--md-state-hover));
+  box-shadow: var(--md-elev-1);
+}
+/* Botón principal (filled) */
+button.mod-cta {
+  background-color: var(--md-primary);
+  color: var(--md-on-primary);
+}
+button.mod-cta:hover {
+  background-color: color-mix(in srgb, var(--md-primary), var(--md-on-primary) var(--md-state-hover));
+}
+/* Botón destructivo */
+button.mod-warning {
+  background-color: var(--md-error-container);
+  color: var(--md-on-error-container);
+}
+
+/* Campos "filled" */
+body:is(.theme-light, .theme-dark) {
+  --input-shadow: none;
+  --input-shadow-hover: none;
+  --input-border-width: 0px;
+  --input-height: 40px;
+}
+input[type="text"], input[type="search"], input[type="email"],
+input[type="password"], input[type="number"], input[type="url"],
+textarea, select, .dropdown {
+  background-color: var(--md-surface-container-highest);
+  border: none;
+  color: var(--md-on-surface);
+}
+
+/* Interruptores M3 (contraste correcto en modo claro y oscuro) */
+body:is(.theme-light, .theme-dark) {
+  --toggle-width: 52px;
+  --toggle-radius: 999px;
+  --toggle-border-width: 2px;
+  --toggle-thumb-height: 18px;
+  --toggle-thumb-width: 18px;
+  --toggle-thumb-radius: 50%;
+  --toggle-thumb-color: var(--md-outline);
+  --toggle-s-width: 44px;
+  --toggle-s-thumb-height: 14px;
+  --toggle-s-thumb-width: 14px;
+}
+.checkbox-container {
+  background-color: var(--md-surface-container-highest);
+  box-shadow: inset 0 0 0 2px var(--md-outline);
+}
+.checkbox-container::after {
+  background-color: var(--md-outline);
+}
+.checkbox-container.is-enabled {
+  background-color: var(--md-primary);
+  box-shadow: none;
+}
+.checkbox-container.is-enabled::after {
+  background-color: var(--md-on-primary);
+}
+
+/* Sliders */
+body:is(.theme-light, .theme-dark) { --slider-track-background: var(--md-surface-container-highest); }
+input[type="range"]::-webkit-slider-thumb {
+  background: var(--md-primary);
+  border: none;
+  box-shadow: none;
+}
+
+/* Filas de ajustes */
+.setting-item { border-color: var(--md-outline-variant); }
+.setting-item-description { color: var(--md-on-surface-variant); }
+
+
+/* ==========================================================================
+   8. CONTENIDO: ENLACES, TAGS, CALLOUTS, CITAS, CÓDIGO, TABLAS, TAREAS
+   ========================================================================== */
+body:is(.theme-light, .theme-dark) {
+  /* Enlaces */
+  --link-color: var(--md-primary);
+  --link-color-hover: color-mix(in srgb, var(--md-primary), var(--md-on-surface) 15%);
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-external-decoration: underline;
+  --link-external-decoration-hover: underline;
+  --link-unresolved-color: var(--md-tertiary);
+  --link-unresolved-opacity: 0.8;
+  --link-external-color: var(--md-tertiary);
+  --link-external-color-hover: color-mix(in srgb, var(--md-tertiary), var(--md-on-surface) 15%);
+
+  /* Tags = assist chips */
+  --tag-background: var(--md-secondary-container);
+  --tag-background-hover: color-mix(in srgb, var(--md-secondary-container), var(--md-on-secondary-container) 8%);
+  --tag-color: var(--md-on-secondary-container);
+  --tag-color-hover: var(--md-on-secondary-container);
+  --tag-border-width: 0px;
+  --tag-padding-x: 0.65em;
+  --tag-padding-y: 0.15em;
+  --tag-weight: 500;
+  --tag-decoration: none;
+
+  /* Callouts: usan los --color-*-rgb armonizados del script */
+  --callout-default: var(--md-primary-rgb);
+  --callout-border-width: 0px;
+  --callout-padding: 14px 16px;
+  --callout-blend-mode: normal;
+
+  /* Citas */
+  --blockquote-border-thickness: 4px;
+  --blockquote-border-color: var(--md-primary);
+  --blockquote-color: var(--md-on-surface-variant);
+  --blockquote-background-color: var(--md-surface-container-low);
+
+  /* Código */
+  --code-background: var(--md-code-bg);
+  --code-normal: var(--md-on-surface-variant);
+  --code-comment: var(--md-outline);
+  --code-padding: 0.2em 0.45em;
+
+  /* Tablas */
+  --table-header-background: var(--md-table-header-bg);
+  --table-header-background-hover: color-mix(in srgb, var(--md-table-header-bg), var(--md-table-header-fg) 6%);
+  --table-header-color: var(--md-table-header-fg);
+  --table-header-weight: 600;
+  --table-border-color: color-mix(in srgb, var(--md-outline-variant) 60%, transparent);
+  --table-row-background-hover: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
+
+  /* Tareas (el check lo dibuja Obsidian con --checkbox-marker-color) */
+  --checkbox-size: 18px;
+  --checkbox-color: var(--md-primary);
+  --checkbox-color-hover: color-mix(in srgb, var(--md-primary), var(--md-on-primary) 10%);
+  --checkbox-border-color: var(--md-outline);
+  --checkbox-border-color-hover: var(--md-on-surface);
+  --checkbox-marker-color: var(--md-on-primary);
+  --checklist-done-color: var(--md-on-surface-variant);
+  --checklist-done-decoration: line-through;
+
+  /* Otros */
+  --hr-color: color-mix(in srgb, var(--md-primary) 25%, transparent);
+  --embed-background: var(--md-surface-container-low);
+  --embed-border-left: 3px solid var(--md-primary);
+}
+
+.markdown-rendered blockquote { border-radius: 0 var(--md-shape-md) var(--md-shape-md) 0; }
+
+/* Enlaces dentro de encabezados (# [[Nota]]): conservan el subrayado.
+   Se afina el grosor y la separación para que se vea bien en letra grande. */
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) a,
+.cm-s-obsidian :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3,
+                   .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6)
+  :is(.cm-hmd-internal-link, .cm-link, .cm-url) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+}
+
+.markdown-rendered pre,
+.markdown-rendered .HyperMD-codeblock,
+pre[class*="language-"] {
+  border-radius: var(--md-shape-lg);
+  border: none;
+}
+
+/* Tablas redondeadas con borde interno suave */
+.markdown-rendered table {
+  border-collapse: collapse;
+  border-radius: var(--md-shape-lg);
+  overflow: hidden;
+}
+
+/* HR centrada y discreta */
+hr, .markdown-rendered hr {
+  margin: 2em 10%;
+}
+
+/* Cursor y marca de lista */
+.cm-cursor { border-left: 2px solid var(--md-primary); }
+
+
+/* ==========================================================================
+   9. PLUGINS
+   ========================================================================== */
+
+/* ---- Foodiary (mismo look que las tablas M3) ---- */
+.block-language-foodiary table,
+div[class*="foodiary"] table {
+  background-color: transparent;
+  border-collapse: collapse;
+  border-radius: var(--md-shape-lg);
+  overflow: hidden;
+  width: 100%;
+}
+.block-language-foodiary thead, .block-language-foodiary th,
+div[class*="foodiary"] thead, div[class*="foodiary"] th {
+  background-color: var(--md-table-header-bg);
+  color: var(--md-table-header-fg);
+}
+.block-language-foodiary th, .block-language-foodiary td,
+div[class*="foodiary"] th, div[class*="foodiary"] td {
+  border: 1px solid color-mix(in srgb, var(--md-outline-variant) 60%, transparent);
+  padding: 6px 13px;
+}
+.block-language-foodiary tr:last-child td,
+div[class*="foodiary"] tr:last-child td { font-weight: 700; }
+
+/* ---- Calendar ----
+   Estos selectores llevan !important porque el plugin trae estilos muy
+   específicos. Es el único lugar donde se justifica. */
+.calendar table {
+  border-collapse: separate !important;
+  border-spacing: 0;
+  border: none !important;
+}
+.calendar th, .calendar td { border: none !important; }
+.calendar thead { background-color: var(--md-table-header-bg) !important; }
+.calendar thead tr:first-child th:first-child {
+  border-top-left-radius: var(--md-shape-md) !important;
+  border-bottom-left-radius: var(--md-shape-md) !important;
+}
+.calendar thead tr:first-child th:last-child {
+  border-top-right-radius: var(--md-shape-md) !important;
+  border-bottom-right-radius: var(--md-shape-md) !important;
+}
+/* Día actual: solo el número en color de acento */
+.calendar .today, .calendar td.today {
+  background-color: transparent !important;
+  color: var(--md-primary) !important;
+  font-weight: 800 !important;
+}
+/* Día seleccionado: píldora tonal */
+.calendar .active, .calendar td.active {
+  background-color: var(--md-secondary-container) !important;
+  color: var(--md-on-secondary-container) !important;
+  border-radius: var(--md-shape-full) !important;
+  font-weight: 600;
+}
+.calendar td:hover {
+  background-color: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent) !important;
+  border-radius: 50% !important;
+}
+
+/* ---- Iconize ----
+   Ahora solo toca iconos de Iconize (antes [data-icon] afectaba a TODO). */
+.iconize-icon { color: var(--md-primary); }
+.iconize-icon svg { width: 18px; height: 18px; }
+.tree-item-self.is-active .iconize-icon { color: var(--md-nav-active-fg); }
+
+
+/* ==========================================================================
+   10. GRÁFICO, DETALLES FINALES, MÓVIL
+   ========================================================================== */
+.graph-view.color-fill { color: var(--md-primary); }
+.graph-view.color-fill-highlight { color: var(--md-tertiary); }
+.graph-view.color-fill-tag { color: var(--md-secondary); }
+.graph-view.color-fill-attachment { color: var(--md-tertiary); }
+.graph-view.color-fill-unresolved { color: var(--md-outline); }
+.graph-view.color-circle { color: var(--md-primary); }
+.graph-view.color-line { color: color-mix(in srgb, var(--md-primary) 25%, transparent); }
+.graph-view.color-line-highlight { color: var(--md-primary); }
+.graph-view.color-text { color: var(--md-on-surface-variant); }
+
+/* Barras de scroll redondeadas */
+::-webkit-scrollbar-thumb { border-radius: var(--md-shape-full); }
+
+/* ---- Móvil ----
+   Barra de navegación inferior (atrás, adelante, buscar, +, pestañas, menú).
+   Una sola pastilla de color liso, sin degradado ni transparencia.
+   Los !important son necesarios aquí: la interfaz móvil de Obsidian trae
+   fondos y efectos propios que si no, se mezclan con el color. */
+.is-mobile .mobile-navbar {
+  background: var(--md-navbar-bg) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-radius: var(--md-shape-full) !important;
+  box-shadow: var(--md-navbar-shadow) !important;
+}
+.is-mobile .mobile-navbar::before,
+.is-mobile .mobile-navbar::after {
+  background: none !important;
+  box-shadow: none !important;
+}
+.is-mobile .mobile-navbar-actions {
+  background: transparent !important;
+  --icon-color: var(--md-navbar-icon);
+  --icon-color-hover: var(--md-navbar-icon);
+  --icon-color-active: var(--md-navbar-icon-active);
+  --icon-color-focused: var(--md-navbar-icon);
+  --background-modifier-hover: transparent;
+}
+.is-mobile .mobile-navbar-action .clickable-icon {
+  color: var(--md-navbar-icon);
+  background: transparent;
+  border-radius: var(--md-shape-full);
+}
+/* Al tocar un botón aparece el círculo tonal (como el indicador activo de M3) */
+.is-mobile .mobile-navbar-action .clickable-icon:active {
+  background-color: var(--md-navbar-indicator);
+  color: var(--md-navbar-icon-active);
+}
+
+/* Barra de herramientas del editor y botón flotante del teclado */
+.is-mobile .mobile-toolbar { background-color: var(--md-surface-container); border-top: none; }
+.is-mobile .mobile-toolbar-floating-options {
+  background-color: var(--md-navbar-bg);
+  border-radius: var(--md-shape-full);
+  box-shadow: var(--md-elev-2);
+}
+.is-mobile .mobile-toolbar-option { color: var(--md-navbar-icon); }
+
+.is-mobile .modal { border-radius: var(--md-shape-xl) var(--md-shape-xl) 0 0; }

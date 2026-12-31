@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ObsiMonet</string>
+    <string name="how_to_use">Anleitung</string>
+
+    <!-- Vault Card -->
+    <string name="vault_card_title">Obsidian-Vault</string>
+    <string name="vault_not_selected_desc">Wähle deinen Obsidian-Vault-Ordner, damit ObsiMonet das Material-You-CSS-Snippet in .obsidian/snippets einfügen kann, ohne deine Notizen anzutasten.</string>
+    <string name="vault_select_button">Vault wählen</string>
+    <string name="vault_change_button">Vault ändern</string>
+    <string name="vault_disconnect_button">Trennen</string>
+    <string name="vault_status_ready">Vault verbunden · .obsidian erkannt</string>
+    <string name="vault_status_missing_obsidian">Ordner gewählt, aber .obsidian wurde nicht gefunden. Wähle den Stammordner deines Obsidian-Vaults.</string>
+    <string name="vault_status_permission_lost">Zugriffsberechtigung abgelaufen. Bitte wähle deinen Vault erneut aus.</string>
+    <string name="vault_snippet_active">Snippet %1$s installiert &amp; aktiv</string>
+    <string name="vault_snippet_installed">Snippet %1$s installiert (noch nicht aktiv)</string>
+    <string name="vault_snippet_not_installed">Snippet %1$s noch nicht eingefügt</string>
+    <string name="vault_privacy_badge">Greift nur auf den gewählten Ordner zu · 100 % offline</string>
+
+    <!-- Theme Card -->
+    <string name="theme_card_title">Material-You-Theme</string>
+    <string name="theme_card_description">Erzeugt helle und dunkle Material-You-Paletten mit harmonisierten Farben und fügt ein einzelnes CSS-Snippet in deinen Vault ein.</string>
+    <string name="theme_inject_button">Snippet einfügen</string>
+    <string name="theme_reinject_button">Snippet aktualisieren</string>
+    <string name="theme_activate_button">.css aktivieren</string>
+    <string name="theme_export_button">CSS exportieren</string>
+    <string name="theme_preview_light">Hell</string>
+    <string name="theme_preview_dark">Dunkel</string>
+    <string name="theme_inject_hint">Schreibt nur .obsidian/snippets/%1$s – deine Notizen bleiben unberührt.</string>
+    <string name="theme_inject_need_vault">Wähle zuerst deinen Obsidian-Vault, um das Snippet einzufügen.</string>
+    <string name="theme_inject_success">%1$s in %2$s eingefügt</string>
+    <string name="theme_inject_error">Snippet konnte nicht geschrieben werden: %1$s</string>
+    <string name="theme_activate_success">%1$s in %2$s aktiviert. Starte Obsidian neu.</string>
+    <string name="theme_activate_error">appearance.json konnte nicht aktualisiert werden: %1$s</string>
+    <string name="theme_export_chooser">Obsidian-CSS-Snippet teilen</string>
+    <string name="theme_status_up_to_date">Aktuell</string>
+    <string name="theme_status_needs_activation">Nicht aktiv</string>
+    <string name="theme_status_outdated">Veraltet</string>
+
+    <!-- Activate warning dialog -->
+    <string name="activate_dialog_title">CSS automatisch aktivieren?</string>
+    <string name="activate_dialog_message">ObsiMonet bearbeitet .obsidian/appearance.json, um %1$s zu aktivieren.\n\nAchtung: Dadurch werden andere aktive CSS-Snippets deaktiviert, um Konflikte zu vermeiden (deine .css-Dateien werden nicht gelöscht).</string>
+    <string name="activate_dialog_confirm">Aktivieren</string>
+
+    <!-- Palette Card -->
+    <string name="palette_card_title">Farbpalette</string>
+    <string name="palette_card_system_label">System</string>
+    <string name="palette_card_add_label">Neu</string>
+    <string name="palette_card_apply">Palette anwenden</string>
+    <string name="palette_card_edit">Bearbeiten</string>
+    <string name="palette_card_delete_title">Palette löschen?</string>
+    <string name="palette_card_delete_confirm">Löschen</string>
+    <string name="palette_card_delete_cancel">Abbrechen</string>
+    <string name="palette_system_subtitle">Dynamische Android-Monet-Farben</string>
+
+    <!-- Image / Custom Palette Screen -->
+    <string name="image_palette_title">Eigene Palette</string>
+    <string name="image_palette_edit_title">Palette bearbeiten</string>
+    <string name="image_palette_choose">Aus Bild</string>
+    <string name="image_palette_choose_color">Farbe wählen</string>
+    <string name="image_palette_change">Ändern</string>
+    <string name="image_palette_extracted_colors">Extrahierte Farben</string>
+    <string name="image_palette_tonal_palette">Tonale Palette</string>
+    <string name="image_palette_name">Palettenname</string>
+    <string name="image_palette_name_hint">z. B. Hintergrund</string>
+    <string name="image_palette_save">Palette speichern</string>
+    <string name="image_palette_manual_apply">Übernehmen</string>
+    <string name="scheme_selector_title">Farbschema</string>
+
+    <!-- Scheme names -->
+    <string name="scheme_name_tonal_spot">Tonal Spot</string>
+    <string name="scheme_name_expressive">Expressiv</string>
+    <string name="scheme_name_vibrant">Lebendig</string>
+    <string name="scheme_name_fidelity">Farbtreu</string>
+    <string name="scheme_name_content">Inhalt</string>
+    <string name="scheme_name_neutral">Neutral</string>
+    <string name="scheme_name_monochrome">Monochrom</string>
+    <string name="scheme_name_rainbow">Regenbogen</string>
+    <string name="scheme_name_fruit_salad">Fruchtsalat</string>
+
+    <!-- Settings Card -->
+    <string name="settings_card_title">Einstellungen</string>
+    <string name="settings_amoled">AMOLED-Dunkelmodus</string>
+    <string name="settings_amoled_desc">Tiefschwarzer Notizhintergrund im dunklen Design</string>
+    <string name="settings_contrast_label">Kontrast</string>
+    <string name="settings_contrast_standard">Standard</string>
+    <string name="settings_contrast_medium">Mittel</string>
+    <string name="settings_contrast_high">Hoch</string>
+    <string name="settings_snippet_name">Snippet-Dateiname</string>
+    <string name="settings_snippet_name_dialog_title">CSS-Snippet-Dateiname</string>
+    <string name="settings_snippet_name_dialog_hint">material-you</string>
+    <string name="settings_save">Speichern</string>
+
+    <!-- About Card -->
+    <string name="about_card_title">Über ObsiMonet</string>
+    <string name="about_card_description">ObsiMonet bringt natives Material-You-(Monet-)Theming in deine Obsidian-Vaults. Privat, leichtgewichtig und 100 % offline.</string>
+    <string name="about_how_to_enable">Aktivierung</string>
+    <string name="about_github">GitHub</string>
+    <string name="about_version">Version %1$s</string>
+
+    <!-- How To Use Sheet -->
+    <string name="guide_title">In Obsidian aktivieren</string>
+    <string name="guide_step_1_title">1. Obsidian-Vault auswählen</string>
+    <string name="guide_step_1_desc">Wähle den Stammordner deines Vaults (mit dem versteckten Ordner .obsidian).</string>
+    <string name="guide_step_2_title">2. Material-You-Snippet einfügen</string>
+    <string name="guide_step_2_desc">Tippe auf „Snippet einfügen“, um die CSS-Datei mit deinen Systemfarben oder einer eigenen Palette in .obsidian/snippets/ zu schreiben.</string>
+    <string name="guide_step_3_title">3. In Obsidian aktivieren</string>
+    <string name="guide_step_3_desc">Tippe auf „.css aktivieren“ für die automatische Aktivierung in appearance.json oder aktiviere es manuell unter Obsidian → Einstellungen → Erscheinungsbild → CSS-Snippets.</string>
+    <string name="guide_privacy_note">ObsiMonet liest niemals deine Notizen, benötigt keinen Internetzugang und bearbeitet appearance.json nur nach Bestätigung von „.css aktivieren“.</string>
+    <string name="guide_close">Verstanden</string>
+</resources>

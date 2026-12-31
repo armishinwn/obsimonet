@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ObsiMonet</string>
+    <string name="how_to_use">Як користуватися</string>
+
+    <!-- Vault Card -->
+    <string name="vault_card_title">Сховище Obsidian</string>
+    <string name="vault_not_selected_desc">Виберіть теку вашого сховища Obsidian, щоб ObsiMonet міг додати CSS-сніпет Material You у .obsidian/snippets, не торкаючись ваших нотаток.</string>
+    <string name="vault_select_button">Вибрати сховище</string>
+    <string name="vault_change_button">Змінити сховище</string>
+    <string name="vault_disconnect_button">Відключити</string>
+    <string name="vault_status_ready">Сховище підключено · .obsidian знайдено</string>
+    <string name="vault_status_missing_obsidian">Теку вибрано, але .obsidian усередині не знайдено. Виберіть кореневу теку сховища Obsidian.</string>
+    <string name="vault_status_permission_lost">Дозвіл доступу вичерпано. Виберіть сховище знову.</string>
+    <string name="vault_snippet_active">Сніпет %1$s встановлено й активовано</string>
+    <string name="vault_snippet_installed">Сніпет %1$s встановлено (ще не активовано)</string>
+    <string name="vault_snippet_not_installed">Сніпет %1$s ще не додано</string>
+    <string name="vault_privacy_badge">Доступ лише до вибраної теки · 100% офлайн</string>
+
+    <!-- Theme Card -->
+    <string name="theme_card_title">Тема Material You</string>
+    <string name="theme_card_description">Створює світлу й темну палітри Material You з гармонізованими кольорами та додає один CSS-сніпет у ваше сховище.</string>
+    <string name="theme_inject_button">Додати сніпет</string>
+    <string name="theme_reinject_button">Оновити сніпет</string>
+    <string name="theme_activate_button">Активувати .css</string>
+    <string name="theme_export_button">Експорт CSS</string>
+    <string name="theme_preview_light">Світла</string>
+    <string name="theme_preview_dark">Темна</string>
+    <string name="theme_inject_hint">Записує лише .obsidian/snippets/%1$s — ваші нотатки не змінюються.</string>
+    <string name="theme_inject_need_vault">Спочатку виберіть сховище Obsidian, щоб додати сніпет.</string>
+    <string name="theme_inject_success">%1$s додано до %2$s</string>
+    <string name="theme_inject_error">Не вдалося записати сніпет: %1$s</string>
+    <string name="theme_activate_success">%1$s активовано в %2$s. Перезапустіть Obsidian.</string>
+    <string name="theme_activate_error">Не вдалося оновити appearance.json: %1$s</string>
+    <string name="theme_export_chooser">Поділитися CSS-сніпетом Obsidian</string>
+    <string name="theme_status_up_to_date">Актуально</string>
+    <string name="theme_status_needs_activation">Не активовано</string>
+    <string name="theme_status_outdated">Застаріло</string>
+
+    <!-- Activate warning dialog -->
+    <string name="activate_dialog_title">Активувати .css автоматично?</string>
+    <string name="activate_dialog_message">ObsiMonet відредагує .obsidian/appearance.json, щоб увімкнути %1$s.\n\nУвага: інші активні CSS-сніпети буде вимкнено для уникнення конфліктів стилів (ваші файли .css не видаляються).</string>
+    <string name="activate_dialog_confirm">Активувати</string>
+
+    <!-- Palette Card -->
+    <string name="palette_card_title">Палітра</string>
+    <string name="palette_card_system_label">Система</string>
+    <string name="palette_card_add_label">Додати</string>
+    <string name="palette_card_apply">Застосувати палітру</string>
+    <string name="palette_card_edit">Редагувати</string>
+    <string name="palette_card_delete_title">Видалити палітру?</string>
+    <string name="palette_card_delete_confirm">Видалити</string>
+    <string name="palette_card_delete_cancel">Скасувати</string>
+    <string name="palette_system_subtitle">Динамічні кольори Monet Android</string>
+
+    <!-- Image / Custom Palette Screen -->
+    <string name="image_palette_title">Власна палітра</string>
+    <string name="image_palette_edit_title">Редагувати палітру</string>
+    <string name="image_palette_choose">Із зображення</string>
+    <string name="image_palette_choose_color">Вибрати колір</string>
+    <string name="image_palette_change">Змінити</string>
+    <string name="image_palette_extracted_colors">Витягнуті кольори</string>
+    <string name="image_palette_tonal_palette">Тональна палітра</string>
+    <string name="image_palette_name">Назва палітри</string>
+    <string name="image_palette_name_hint">напр. Шпалери</string>
+    <string name="image_palette_save">Зберегти палітру</string>
+    <string name="image_palette_manual_apply">Застосувати</string>
+    <string name="scheme_selector_title">Колірна схема</string>
+
+    <!-- Scheme names -->
+    <string name="scheme_name_tonal_spot">Tonal Spot</string>
+    <string name="scheme_name_expressive">Виразна</string>
+    <string name="scheme_name_vibrant">Яскрава</string>
+    <string name="scheme_name_fidelity">Точна</string>
+    <string name="scheme_name_content">Контент</string>
+    <string name="scheme_name_neutral">Нейтральна</string>
+    <string name="scheme_name_monochrome">Монохром</string>
+    <string name="scheme_name_rainbow">Веселка</string>
+    <string name="scheme_name_fruit_salad">Фруктовий салат</string>
+
+    <!-- Settings Card -->
+    <string name="settings_card_title">Налаштування</string>
+    <string name="settings_amoled">AMOLED темний режим</string>
+    <string name="settings_amoled_desc">Чисто чорне тло нотаток у темній темі</string>
+    <string name="settings_contrast_label">Контрастність</string>
+    <string name="settings_contrast_standard">Стандарт</string>
+    <string name="settings_contrast_medium">Середня</string>
+    <string name="settings_contrast_high">Висока</string>
+    <string name="settings_snippet_name">Ім\'я файлу сніпета</string>
+    <string name="settings_snippet_name_dialog_title">Ім\'я CSS-сніпета</string>
+    <string name="settings_snippet_name_dialog_hint">material-you</string>
+    <string name="settings_save">Зберегти</string>
+
+    <!-- About Card -->
+    <string name="about_card_title">Про ObsiMonet</string>
+    <string name="about_card_description">ObsiMonet приносить нативні динамічні теми Material You (Monet) у ваші сховища Obsidian. Приватно, легко й на 100% офлайн.</string>
+    <string name="about_how_to_enable">Як увімкнути</string>
+    <string name="about_github">GitHub</string>
+    <string name="about_version">Версія %1$s</string>
+
+    <!-- How To Use Sheet -->
+    <string name="guide_title">Як увімкнути в Obsidian</string>
+    <string name="guide_step_1_title">1. Виберіть сховище Obsidian</string>
+    <string name="guide_step_1_desc">Виберіть кореневу теку сховища (ту, що містить приховану теку .obsidian).</string>
+    <string name="guide_step_2_title">2. Додайте сніпет Material You</string>
+    <string name="guide_step_2_desc">Натисніть «Додати сніпет», щоб створити й зберегти CSS-файл у .obsidian/snippets/ з динамічними кольорами телефону або власною палітрою.</string>
+    <string name="guide_step_3_title">3. Увімкніть його в Obsidian</string>
+    <string name="guide_step_3_desc">Натисніть «Активувати .css» для автоматичного запису в appearance.json або увімкніть вручну в Obsidian → Налаштування → Зовнішній вигляд → Фрагменти CSS.</string>
+    <string name="guide_privacy_note">ObsiMonet не читає ваші нотатки, не вимагає доступу до Інтернету й змінює appearance.json лише після підтвердження «Активувати .css».</string>
+    <string name="guide_close">Зрозуміло</string>
+</resources>

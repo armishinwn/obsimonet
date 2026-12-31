@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ObsiMonet</string>
+    <string name="how_to_use">Инструкция</string>
+
+    <!-- Vault Card -->
+    <string name="vault_card_title">Хранилище Obsidian</string>
+    <string name="vault_not_selected_desc">Выберите папку вашего хранилища Obsidian, чтобы ObsiMonet мог добавить CSS-сниппет Material You в .obsidian/snippets, не затрагивая ваши заметки.</string>
+    <string name="vault_select_button">Выбрать хранилище</string>
+    <string name="vault_change_button">Сменить хранилище</string>
+    <string name="vault_disconnect_button">Отключить</string>
+    <string name="vault_status_ready">Хранилище подключено · .obsidian найдена</string>
+    <string name="vault_status_missing_obsidian">Папка выбрана, но .obsidian внутри не найдена. Выберите корневую папку хранилища Obsidian.</string>
+    <string name="vault_status_permission_lost">Разрешение на доступ истекло. Выберите хранилище снова.</string>
+    <string name="vault_snippet_active">Сниппет %1$s установлен и активен</string>
+    <string name="vault_snippet_installed">Сниппет %1$s установлен (не активирован)</string>
+    <string name="vault_snippet_not_installed">Сниппет %1$s ещё не добавлен</string>
+    <string name="vault_privacy_badge">Доступ только к выбранной папке · 100% офлайн</string>
+
+    <!-- Theme Card -->
+    <string name="theme_card_title">Тема Material You</string>
+    <string name="theme_card_description">Создаёт светлую и тёмную палитры Material You с гармонизированными цветами и добавляет один CSS-сниппет в ваше хранилище.</string>
+    <string name="theme_inject_button">Добавить сниппет</string>
+    <string name="theme_reinject_button">Обновить сниппет</string>
+    <string name="theme_activate_button">Активировать .css</string>
+    <string name="theme_export_button">Экспорт CSS</string>
+    <string name="theme_preview_light">Светлая</string>
+    <string name="theme_preview_dark">Тёмная</string>
+    <string name="theme_inject_hint">Записывает только .obsidian/snippets/%1$s — ваши заметки не изменяются.</string>
+    <string name="theme_inject_need_vault">Сначала выберите хранилище Obsidian для добавления сниппета.</string>
+    <string name="theme_inject_success">%1$s добавлен в %2$s</string>
+    <string name="theme_inject_error">Не удалось записать сниппет: %1$s</string>
+    <string name="theme_activate_success">%1$s активирован в %2$s. Перезапустите Obsidian.</string>
+    <string name="theme_activate_error">Не удалось обновить appearance.json: %1$s</string>
+    <string name="theme_export_chooser">Поделиться CSS-сниппетом Obsidian</string>
+    <string name="theme_status_up_to_date">Актуально</string>
+    <string name="theme_status_needs_activation">Не активен</string>
+    <string name="theme_status_outdated">Устарело</string>
+
+    <!-- Activate warning dialog -->
+    <string name="activate_dialog_title">Активировать .css автоматически?</string>
+    <string name="activate_dialog_message">ObsiMonet отредактирует .obsidian/appearance.json, чтобы включить %1$s.\n\nВнимание: остальные активные CSS-сниппеты будут отключены во избежание конфликтов стилей (сами файлы .css не удаляются).</string>
+    <string name="activate_dialog_confirm">Активировать</string>
+
+    <!-- Palette Card -->
+    <string name="palette_card_title">Палитра</string>
+    <string name="palette_card_system_label">Система</string>
+    <string name="palette_card_add_label">Добавить</string>
+    <string name="palette_card_apply">Применить палитру</string>
+    <string name="palette_card_edit">Изменить</string>
+    <string name="palette_card_delete_title">Удалить палитру?</string>
+    <string name="palette_card_delete_confirm">Удалить</string>
+    <string name="palette_card_delete_cancel">Отмена</string>
+    <string name="palette_system_subtitle">Динамические цвета Monet Android</string>
+
+    <!-- Image / Custom Palette Screen -->
+    <string name="image_palette_title">Своя палитра</string>
+    <string name="image_palette_edit_title">Редактировать палитру</string>
+    <string name="image_palette_choose">Из изображения</string>
+    <string name="image_palette_choose_color">Выбрать цвет</string>
+    <string name="image_palette_change">Изменить</string>
+    <string name="image_palette_extracted_colors">Извлечённые цвета</string>
+    <string name="image_palette_tonal_palette">Тональная палитра</string>
+    <string name="image_palette_name">Название палитры</string>
+    <string name="image_palette_name_hint">напр. Обои</string>
+    <string name="image_palette_save">Сохранить палитру</string>
+    <string name="image_palette_manual_apply">Применить</string>
+    <string name="scheme_selector_title">Цветовая схема</string>
+
+    <!-- Scheme names -->
+    <string name="scheme_name_tonal_spot">Tonal Spot</string>
+    <string name="scheme_name_expressive">Выразительная</string>
+    <string name="scheme_name_vibrant">Яркая</string>
+    <string name="scheme_name_fidelity">Точная</string>
+    <string name="scheme_name_content">Контент</string>
+    <string name="scheme_name_neutral">Нейтральная</string>
+    <string name="scheme_name_monochrome">Монохром</string>
+    <string name="scheme_name_rainbow">Радуга</string>
+    <string name="scheme_name_fruit_salad">Фруктовый салат</string>
+
+    <!-- Settings Card -->
+    <string name="settings_card_title">Настройки</string>
+    <string name="settings_amoled">AMOLED тёмный режим</string>
+    <string name="settings_amoled_desc">Чисто чёрный фон заметок в тёмной теме</string>
+    <string name="settings_contrast_label">Контраст</string>
+    <string name="settings_contrast_standard">Стандарт</string>
+    <string name="settings_contrast_medium">Средний</string>
+    <string name="settings_contrast_high">Высокий</string>
+    <string name="settings_snippet_name">Имя файла сниппета</string>
+    <string name="settings_snippet_name_dialog_title">Имя CSS-сниппета</string>
+    <string name="settings_snippet_name_dialog_hint">material-you</string>
+    <string name="settings_save">Сохранить</string>
+
+    <!-- About Card -->
+    <string name="about_card_title">О ObsiMonet</string>
+    <string name="about_card_description">ObsiMonet привносит динамические темы Material You (Monet) в ваши хранилища Obsidian. Приватно, легко и на 100% офлайн.</string>
+    <string name="about_how_to_enable">Как включить</string>
+    <string name="about_github">GitHub</string>
+    <string name="about_version">Версия %1$s</string>
+
+    <!-- How To Use Sheet -->
+    <string name="guide_title">Как включить в Obsidian</string>
+    <string name="guide_step_1_title">1. Выберите хранилище Obsidian</string>
+    <string name="guide_step_1_desc">Выберите корневую папку хранилища (в которой находится скрытая папка .obsidian).</string>
+    <string name="guide_step_2_title">2. Добавьте сниппет Material You</string>
+    <string name="guide_step_2_desc">Нажмите «Добавить сниппет», чтобы сохранить CSS-файл в .obsidian/snippets/ с динамическими цветами телефона или своей палитрой.</string>
+    <string name="guide_step_3_title">3. Включите его в Obsidian</string>
+    <string name="guide_step_3_desc">Нажмите «Активировать .css» для автоматической записи в appearance.json или включите вручную в Obsidian → Настройки → Оформление → Сниппеты CSS.</string>
+    <string name="guide_privacy_note">ObsiMonet не читает ваши заметки, не требует доступа к интернету и изменяет appearance.json только после подтверждения «Активировать .css».</string>
+    <string name="guide_close">Понятно</string>
+</resources>

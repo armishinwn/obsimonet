@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ObsiMonet</string>
+    <string name="how_to_use">使い方</string>
+
+    <!-- Vault Card -->
+    <string name="vault_card_title">Obsidian 保管庫</string>
+    <string name="vault_not_selected_desc">Obsidian の保管庫フォルダを選択すると、ノートに触れることなく .obsidian/snippets に Material You CSS スニペットを書き込みます。</string>
+    <string name="vault_select_button">保管庫を選択</string>
+    <string name="vault_change_button">保管庫を変更</string>
+    <string name="vault_disconnect_button">接続解除</string>
+    <string name="vault_status_ready">保管庫に接続済み · .obsidian を検出</string>
+    <string name="vault_status_missing_obsidian">フォルダを選択しましたが .obsidian が見つかりません。保管庫のルートフォルダを選択してください。</string>
+    <string name="vault_status_permission_lost">アクセス権限が切れました。保管庫をもう一度選択してください。</string>
+    <string name="vault_snippet_active">スニペット %1$s 導入済み・有効</string>
+    <string name="vault_snippet_installed">スニペット %1$s 導入済み（未有効化）</string>
+    <string name="vault_snippet_not_installed">スニペット %1$s は未導入です</string>
+    <string name="vault_privacy_badge">選択したフォルダのみアクセス · 100% オフライン</string>
+
+    <!-- Theme Card -->
+    <string name="theme_card_title">Material You テーマ</string>
+    <string name="theme_card_description">ライト・ダーク両方の Material You パレットと調和カラーを生成し、1 つの CSS スニペットとして保管庫へ書き込みます。</string>
+    <string name="theme_inject_button">スニペットを書き込む</string>
+    <string name="theme_reinject_button">スニペットを更新</string>
+    <string name="theme_activate_button">.css を有効化</string>
+    <string name="theme_export_button">CSS を共有</string>
+    <string name="theme_preview_light">ライト</string>
+    <string name="theme_preview_dark">ダーク</string>
+    <string name="theme_inject_hint">.obsidian/snippets/%1$s のみを書き込みます — ノートには一切触れません。</string>
+    <string name="theme_inject_need_vault">先に Obsidian の保管庫を選択してください。</string>
+    <string name="theme_inject_success">%2$s に %1$s を書き込みました</string>
+    <string name="theme_inject_error">スニペットを書き込めませんでした: %1$s</string>
+    <string name="theme_activate_success">%2$s で %1$s を有効化しました。Obsidian を再起動してください。</string>
+    <string name="theme_activate_error">appearance.json を更新できませんでした: %1$s</string>
+    <string name="theme_export_chooser">Obsidian CSS スニペットを共有</string>
+    <string name="theme_status_up_to_date">最新</string>
+    <string name="theme_status_needs_activation">未有効化</string>
+    <string name="theme_status_outdated">更新あり</string>
+
+    <!-- Activate warning dialog -->
+    <string name="activate_dialog_title">.css を自動で有効化しますか？</string>
+    <string name="activate_dialog_message">ObsiMonet は .obsidian/appearance.json を編集して %1$s を有効化します。\n\n注意：スタイルの競合を防ぐため、他の有効な CSS スニペットは無効になります（.css ファイル自体は削除されません）。</string>
+    <string name="activate_dialog_confirm">有効化</string>
+
+    <!-- Palette Card -->
+    <string name="palette_card_title">パレット</string>
+    <string name="palette_card_system_label">システム</string>
+    <string name="palette_card_add_label">追加</string>
+    <string name="palette_card_apply">パレットを適用</string>
+    <string name="palette_card_edit">編集</string>
+    <string name="palette_card_delete_title">パレットを削除しますか？</string>
+    <string name="palette_card_delete_confirm">削除</string>
+    <string name="palette_card_delete_cancel">キャンセル</string>
+    <string name="palette_system_subtitle">Android ダイナミック Monet カラー</string>
+
+    <!-- Image / Custom Palette Screen -->
+    <string name="image_palette_title">カスタムパレット</string>
+    <string name="image_palette_edit_title">パレットを編集</string>
+    <string name="image_palette_choose">画像から抽出</string>
+    <string name="image_palette_choose_color">色を選択</string>
+    <string name="image_palette_change">変更</string>
+    <string name="image_palette_extracted_colors">抽出された色</string>
+    <string name="image_palette_tonal_palette">トーナルパレット</string>
+    <string name="image_palette_name">パレット名</string>
+    <string name="image_palette_name_hint">例: 壁紙</string>
+    <string name="image_palette_save">パレットを保存</string>
+    <string name="image_palette_manual_apply">適用</string>
+    <string name="scheme_selector_title">カラースキーム</string>
+
+    <!-- Scheme names -->
+    <string name="scheme_name_tonal_spot">Tonal Spot</string>
+    <string name="scheme_name_expressive">エクスプレッシブ</string>
+    <string name="scheme_name_vibrant">ビビッド</string>
+    <string name="scheme_name_fidelity">忠実</string>
+    <string name="scheme_name_content">コンテンツ</string>
+    <string name="scheme_name_neutral">ニュートラル</string>
+    <string name="scheme_name_monochrome">モノクローム</string>
+    <string name="scheme_name_rainbow">レインボー</string>
+    <string name="scheme_name_fruit_salad">フルーツサラダ</string>
+
+    <!-- Settings Card -->
+    <string name="settings_card_title">設定</string>
+    <string name="settings_amoled">AMOLED ダークモード</string>
+    <string name="settings_amoled_desc">ダークテーマでノート背景を完全な黒にします</string>
+    <string name="settings_contrast_label">コントラスト</string>
+    <string name="settings_contrast_standard">標準</string>
+    <string name="settings_contrast_medium">中</string>
+    <string name="settings_contrast_high">高</string>
+    <string name="settings_snippet_name">スニペットファイル名</string>
+    <string name="settings_snippet_name_dialog_title">CSS スニペットファイル名</string>
+    <string name="settings_snippet_name_dialog_hint">material-you</string>
+    <string name="settings_save">保存</string>
+
+    <!-- About Card -->
+    <string name="about_card_title">ObsiMonet について</string>
+    <string name="about_card_description">ObsiMonet は、ネイティブな Material You (Monet) ダイナミックテーマを Obsidian 保管庫に届けます。プライバシー重視・軽量・完全オフライン。</string>
+    <string name="about_how_to_enable">有効化の方法</string>
+    <string name="about_github">GitHub</string>
+    <string name="about_version">バージョン %1$s</string>
+
+    <!-- How To Use Sheet -->
+    <string name="guide_title">Obsidian での有効化手順</string>
+    <string name="guide_step_1_title">1. Obsidian 保管庫を選択</string>
+    <string name="guide_step_1_desc">隠しフォルダ .obsidian が含まれる保管庫のルートフォルダを選択します。</string>
+    <string name="guide_step_2_title">2. Material You スニペットを書き込む</string>
+    <string name="guide_step_2_desc">「スニペットを書き込む」をタップすると、端末のダイナミックカラーやカスタムパレットから CSS を生成して .obsidian/snippets/ に保存します。</string>
+    <string name="guide_step_3_title">3. Obsidian で有効化する</string>
+    <string name="guide_step_3_desc">「.css を有効化」で appearance.json に自動反映するか、Obsidian → 設定 → 外観 → CSS スニペットから手動でオンにしてください。</string>
+    <string name="guide_privacy_note">ObsiMonet はノートを読み取らず、インターネット権限も不要です。「.css を有効化」を確認した場合のみ appearance.json を編集します。</string>
+    <string name="guide_close">了解</string>
+</resources>

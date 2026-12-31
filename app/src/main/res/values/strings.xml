@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ObsiMonet</string>
+    <string name="how_to_use">How to use</string>
+
+    <!-- Vault Card -->
+    <string name="vault_card_title">Obsidian Vault</string>
+    <string name="vault_not_selected_desc">Select your Obsidian vault folder so ObsiMonet can inject the Material You CSS snippet into .obsidian/snippets without touching your notes.</string>
+    <string name="vault_select_button">Select vault</string>
+    <string name="vault_change_button">Change vault</string>
+    <string name="vault_disconnect_button">Disconnect</string>
+    <string name="vault_status_ready">Vault connected · .obsidian detected</string>
+    <string name="vault_status_missing_obsidian">Folder selected, but .obsidian was not found inside. Make sure you picked the root folder of your Obsidian vault.</string>
+    <string name="vault_status_permission_lost">Access permission expired. Please select your vault again.</string>
+    <string name="vault_snippet_active">Snippet %1$s installed &amp; active</string>
+    <string name="vault_snippet_installed">Snippet %1$s installed (not enabled yet)</string>
+    <string name="vault_snippet_not_installed">Snippet %1$s not injected yet</string>
+    <string name="vault_privacy_badge">Only accesses the folder you choose · 100% offline</string>
+
+    <!-- Theme Card -->
+    <string name="theme_card_title">Material You Theme</string>
+    <string name="theme_card_description">Generates Light and Dark Material You palettes with harmonized colors and injects a single CSS snippet into your vault.</string>
+    <string name="theme_inject_button">Inject snippet</string>
+    <string name="theme_reinject_button">Update snippet</string>
+    <string name="theme_activate_button">Enable .css</string>
+    <string name="theme_export_button">Export CSS</string>
+    <string name="theme_preview_light">Light</string>
+    <string name="theme_preview_dark">Dark</string>
+    <string name="theme_inject_hint">Writes only .obsidian/snippets/%1$s — your notes remain untouched.</string>
+    <string name="theme_inject_need_vault">Select your Obsidian vault first to inject the snippet.</string>
+    <string name="theme_inject_success">Injected %1$s into %2$s</string>
+    <string name="theme_inject_error">Could not write snippet: %1$s</string>
+    <string name="theme_activate_success">Enabled %1$s in %2$s. Reopen Obsidian to apply.</string>
+    <string name="theme_activate_error">Could not update appearance.json: %1$s</string>
+    <string name="theme_export_chooser">Share Obsidian CSS snippet</string>
+    <string name="theme_status_up_to_date">Up to date</string>
+    <string name="theme_status_needs_activation">Not enabled</string>
+    <string name="theme_status_outdated">Outdated</string>
+
+    <!-- Activate warning dialog -->
+    <string name="activate_dialog_title">Enable CSS automatically?</string>
+    <string name="activate_dialog_message">ObsiMonet will edit .obsidian/appearance.json to enable %1$s.\n\nWarning: this will disable any other active CSS snippets to avoid visual conflicts (your .css files will not be deleted).</string>
+    <string name="activate_dialog_confirm">Enable</string>
+
+    <!-- Palette Card -->
+    <string name="palette_card_title">Palette</string>
+    <string name="palette_card_system_label">System</string>
+    <string name="palette_card_add_label">Add</string>
+    <string name="palette_card_apply">Apply palette</string>
+    <string name="palette_card_edit">Edit</string>
+    <string name="palette_card_delete_title">Delete palette?</string>
+    <string name="palette_card_delete_confirm">Delete</string>
+    <string name="palette_card_delete_cancel">Cancel</string>
+    <string name="palette_system_subtitle">Dynamic Android Monet colors</string>
+
+    <!-- Image / Custom Palette Screen -->
+    <string name="image_palette_title">Custom Palette</string>
+    <string name="image_palette_edit_title">Edit Palette</string>
+    <string name="image_palette_choose">From image</string>
+    <string name="image_palette_choose_color">Pick color</string>
+    <string name="image_palette_change">Change</string>
+    <string name="image_palette_extracted_colors">Extracted colors</string>
+    <string name="image_palette_tonal_palette">Tonal palette</string>
+    <string name="image_palette_name">Palette name</string>
+    <string name="image_palette_name_hint">e.g. Wallpaper</string>
+    <string name="image_palette_save">Save palette</string>
+    <string name="image_palette_manual_apply">Apply</string>
+    <string name="scheme_selector_title">Color scheme</string>
+
+    <!-- Scheme names -->
+    <string name="scheme_name_tonal_spot">Tonal Spot</string>
+    <string name="scheme_name_expressive">Expressive</string>
+    <string name="scheme_name_vibrant">Vibrant</string>
+    <string name="scheme_name_fidelity">Fidelity</string>
+    <string name="scheme_name_content">Content</string>
+    <string name="scheme_name_neutral">Neutral</string>
+    <string name="scheme_name_monochrome">Monochrome</string>
+    <string name="scheme_name_rainbow">Rainbow</string>
+    <string name="scheme_name_fruit_salad">Fruit Salad</string>
+
+    <!-- Settings Card -->
+    <string name="settings_card_title">Settings</string>
+    <string name="settings_amoled">AMOLED dark mode</string>
+    <string name="settings_amoled_desc">Pure black note background in dark theme</string>
+    <string name="settings_contrast_label">Contrast</string>
+    <string name="settings_contrast_standard">Standard</string>
+    <string name="settings_contrast_medium">Medium</string>
+    <string name="settings_contrast_high">High</string>
+    <string name="settings_snippet_name">Snippet filename</string>
+    <string name="settings_snippet_name_dialog_title">Snippet filename</string>
+    <string name="settings_snippet_name_dialog_hint">material-you</string>
+    <string name="settings_save">Save</string>
+
+    <!-- About Card -->
+    <string name="about_card_title">About ObsiMonet</string>
+    <string name="about_card_description">ObsiMonet brings native Material You (Monet) dynamic theming to your Obsidian vaults. Private, lightweight, and 100% offline.</string>
+    <string name="about_how_to_enable">How to enable</string>
+    <string name="about_github">GitHub</string>
+    <string name="about_version">Version %1$s</string>
+
+    <!-- How To Use Sheet -->
+    <string name="guide_title">How to activate in Obsidian</string>
+    <string name="guide_step_1_title">1. Select your Obsidian vault</string>
+    <string name="guide_step_1_desc">Pick the root folder of your vault (the one containing the hidden .obsidian directory).</string>
+    <string name="guide_step_2_title">2. Inject the Material You snippet</string>
+    <string name="guide_step_2_desc">Tap \"Inject snippet\" to generate and write the CSS file inside .obsidian/snippets/ using your phone\'s dynamic colors or a custom palette.</string>
+    <string name="guide_step_3_title">3. Enable it in Obsidian</string>
+    <string name="guide_step_3_desc">Tap \"Enable .css\" to activate it automatically in appearance.json, or enable it manually in Obsidian → Settings → Appearance → CSS snippets.</string>
+    <string name="guide_privacy_note">ObsiMonet never reads your notes, requires no internet permission, and only edits appearance.json if you confirm \"Enable .css\".</string>
+    <string name="guide_close">Got it</string>
+</resources>

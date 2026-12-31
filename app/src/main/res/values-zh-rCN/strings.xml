@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ObsiMonet</string>
+    <string name="how_to_use">使用指南</string>
+
+    <!-- Vault Card -->
+    <string name="vault_card_title">Obsidian 仓库</string>
+    <string name="vault_not_selected_desc">选择你的 Obsidian 仓库文件夹，ObsiMonet 将把 Material You CSS 片段写入 .obsidian/snippets，绝不触碰你的笔记。</string>
+    <string name="vault_select_button">选择仓库</string>
+    <string name="vault_change_button">更换仓库</string>
+    <string name="vault_disconnect_button">断开连接</string>
+    <string name="vault_status_ready">已连接仓库 · 已检测到 .obsidian</string>
+    <string name="vault_status_missing_obsidian">已选择文件夹，但未找到 .obsidian 目录。请确保选择的是 Obsidian 仓库根目录。</string>
+    <string name="vault_status_permission_lost">访问权限已过期，请重新选择你的仓库。</string>
+    <string name="vault_snippet_active">片段 %1$s 已安装并启用</string>
+    <string name="vault_snippet_installed">片段 %1$s 已安装（尚未启用）</string>
+    <string name="vault_snippet_not_installed">尚未注入片段 %1$s</string>
+    <string name="vault_privacy_badge">仅访问所选文件夹 · 100% 离线运行</string>
+
+    <!-- Theme Card -->
+    <string name="theme_card_title">Material You 主题</string>
+    <string name="theme_card_description">生成浅色与深色 Material You 调色板及协调语义色，并将单个 CSS 片段注入你的仓库。</string>
+    <string name="theme_inject_button">注入片段</string>
+    <string name="theme_reinject_button">更新片段</string>
+    <string name="theme_activate_button">启用 .css</string>
+    <string name="theme_export_button">导出 CSS</string>
+    <string name="theme_preview_light">浅色</string>
+    <string name="theme_preview_dark">深色</string>
+    <string name="theme_inject_hint">仅写入 .obsidian/snippets/%1$s —— 你的笔记不受影响。</string>
+    <string name="theme_inject_need_vault">请先选择 Obsidian 仓库后再注入片段。</string>
+    <string name="theme_inject_success">已将 %1$s 注入 %2$s</string>
+    <string name="theme_inject_error">无法写入片段：%1$s</string>
+    <string name="theme_activate_success">已在 %2$s 中启用 %1$s，请重新打开 Obsidian 生效。</string>
+    <string name="theme_activate_error">无法更新 appearance.json：%1$s</string>
+    <string name="theme_export_chooser">分享 Obsidian CSS 片段</string>
+    <string name="theme_status_up_to_date">已是最新</string>
+    <string name="theme_status_needs_activation">未启用</string>
+    <string name="theme_status_outdated">待更新</string>
+
+    <!-- Activate warning dialog -->
+    <string name="activate_dialog_title">自动启用 .css 片段？</string>
+    <string name="activate_dialog_message">ObsiMonet 将编辑 .obsidian/appearance.json 以启用 %1$s。\n\n注意：此操作会停用其他已启用的 CSS 片段以避免样式冲突（不会删除你的 .css 文件）。</string>
+    <string name="activate_dialog_confirm">启用</string>
+
+    <!-- Palette Card -->
+    <string name="palette_card_title">调色板</string>
+    <string name="palette_card_system_label">系统</string>
+    <string name="palette_card_add_label">添加</string>
+    <string name="palette_card_apply">应用调色板</string>
+    <string name="palette_card_edit">编辑</string>
+    <string name="palette_card_delete_title">删除调色板？</string>
+    <string name="palette_card_delete_confirm">删除</string>
+    <string name="palette_card_delete_cancel">取消</string>
+    <string name="palette_system_subtitle">Android 动态 Monet 配色</string>
+
+    <!-- Image / Custom Palette Screen -->
+    <string name="image_palette_title">自定义调色板</string>
+    <string name="image_palette_edit_title">编辑调色板</string>
+    <string name="image_palette_choose">从图片提取</string>
+    <string name="image_palette_choose_color">选择颜色</string>
+    <string name="image_palette_change">更换</string>
+    <string name="image_palette_extracted_colors">提取的颜色</string>
+    <string name="image_palette_tonal_palette">色调色板</string>
+    <string name="image_palette_name">调色板名称</string>
+    <string name="image_palette_name_hint">例如：当前壁纸</string>
+    <string name="image_palette_save">保存调色板</string>
+    <string name="image_palette_manual_apply">应用</string>
+    <string name="scheme_selector_title">配色方案</string>
+
+    <!-- Scheme names -->
+    <string name="scheme_name_tonal_spot">色调点</string>
+    <string name="scheme_name_expressive">表现力</string>
+    <string name="scheme_name_vibrant">鲜艳</string>
+    <string name="scheme_name_fidelity">高保真</string>
+    <string name="scheme_name_content">内容</string>
+    <string name="scheme_name_neutral">中性</string>
+    <string name="scheme_name_monochrome">单色</string>
+    <string name="scheme_name_rainbow">彩虹</string>
+    <string name="scheme_name_fruit_salad">水果沙拉</string>
+
+    <!-- Settings Card -->
+    <string name="settings_card_title">设置</string>
+    <string name="settings_amoled">AMOLED 深色模式</string>
+    <string name="settings_amoled_desc">深色主题下使用纯黑笔记背景</string>
+    <string name="settings_contrast_label">对比度</string>
+    <string name="settings_contrast_standard">标准</string>
+    <string name="settings_contrast_medium">中等</string>
+    <string name="settings_contrast_high">高</string>
+    <string name="settings_snippet_name">片段文件名</string>
+    <string name="settings_snippet_name_dialog_title">CSS 片段文件名</string>
+    <string name="settings_snippet_name_dialog_hint">material-you</string>
+    <string name="settings_save">保存</string>
+
+    <!-- About Card -->
+    <string name="about_card_title">关于 ObsiMonet</string>
+    <string name="about_card_description">ObsiMonet 为你的 Obsidian 仓库带来原生 Material You (Monet) 动态主题。注重隐私、轻量且 100% 离线。</string>
+    <string name="about_how_to_enable">启用方法</string>
+    <string name="about_github">GitHub</string>
+    <string name="about_version">版本 %1$s</string>
+
+    <!-- How To Use Sheet -->
+    <string name="guide_title">如何在 Obsidian 中启用</string>
+    <string name="guide_step_1_title">1. 选择你的 Obsidian 仓库</string>
+    <string name="guide_step_1_desc">选择仓库根目录（包含隐藏文件夹 .obsidian 的目录）。</string>
+    <string name="guide_step_2_title">2. 注入 Material You 片段</string>
+    <string name="guide_step_2_desc">点击「注入片段」，使用手机动态取色或自定义调色板生成 CSS 文件并写入 .obsidian/snippets/。</string>
+    <string name="guide_step_3_title">3. 在 Obsidian 中启用</string>
+    <string name="guide_step_3_desc">点击「启用 .css」自动写入 appearance.json，或在 Obsidian → 设置 → 外观 → CSS 代码片段中手动开启。</string>
+    <string name="guide_privacy_note">ObsiMonet 绝不读取你的笔记，不需要网络权限，仅在你确认「启用 .css」时修改 appearance.json。</string>
+    <string name="guide_close">知道了</string>
+</resources>

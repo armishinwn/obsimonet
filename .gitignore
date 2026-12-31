@@ -1,0 +1,15 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/app/build
+/materialcolorlib/build
+/captures
+.externalNativeBuild
+.cxx
+*.keystore
+*.jks
+*.apk
+/release/

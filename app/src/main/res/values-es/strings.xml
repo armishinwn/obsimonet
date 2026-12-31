@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ObsiMonet</string>
+    <string name="how_to_use">Cómo usar</string>
+
+    <!-- Vault Card -->
+    <string name="vault_card_title">Bóveda de Obsidian</string>
+    <string name="vault_not_selected_desc">Selecciona la carpeta de tu bóveda de Obsidian para que ObsiMonet pueda inyectar el fragmento CSS Material You en .obsidian/snippets sin tocar tus notas.</string>
+    <string name="vault_select_button">Seleccionar bóveda</string>
+    <string name="vault_change_button">Cambiar bóveda</string>
+    <string name="vault_disconnect_button">Desconectar</string>
+    <string name="vault_status_ready">Bóveda conectada · .obsidian detectado</string>
+    <string name="vault_status_missing_obsidian">Carpeta seleccionada, pero no se encontró .obsidian dentro. Asegúrate de elegir la carpeta raíz de tu bóveda.</string>
+    <string name="vault_status_permission_lost">El permiso de acceso expiró. Selecciona tu bóveda de nuevo.</string>
+    <string name="vault_snippet_active">Fragmento %1$s instalado y activo</string>
+    <string name="vault_snippet_installed">Fragmento %1$s instalado (sin activar)</string>
+    <string name="vault_snippet_not_installed">Fragmento %1$s aún no inyectado</string>
+    <string name="vault_privacy_badge">Solo accede a la carpeta elegida · 100% sin conexión</string>
+
+    <!-- Theme Card -->
+    <string name="theme_card_title">Tema Material You</string>
+    <string name="theme_card_description">Genera las paletas clara y oscura de Material You con colores armonizados e inyecta un único fragmento CSS en tu bóveda.</string>
+    <string name="theme_inject_button">Inyectar snippet</string>
+    <string name="theme_reinject_button">Actualizar snippet</string>
+    <string name="theme_activate_button">Activar .css</string>
+    <string name="theme_export_button">Exportar CSS</string>
+    <string name="theme_preview_light">Claro</string>
+    <string name="theme_preview_dark">Oscuro</string>
+    <string name="theme_inject_hint">Solo escribe en .obsidian/snippets/%1$s — tus notas no se tocan.</string>
+    <string name="theme_inject_need_vault">Primero selecciona tu bóveda de Obsidian para inyectar el snippet.</string>
+    <string name="theme_inject_success">%1$s inyectado en %2$s</string>
+    <string name="theme_inject_error">No se pudo escribir el snippet: %1$s</string>
+    <string name="theme_activate_success">%1$s activado en %2$s. Reabre Obsidian para aplicarlo.</string>
+    <string name="theme_activate_error">No se pudo actualizar appearance.json: %1$s</string>
+    <string name="theme_export_chooser">Compartir snippet CSS de Obsidian</string>
+    <string name="theme_status_up_to_date">Actualizado</string>
+    <string name="theme_status_needs_activation">Sin activar</string>
+    <string name="theme_status_outdated">Desactualizado</string>
+
+    <!-- Activate warning dialog -->
+    <string name="activate_dialog_title">¿Activar .css automáticamente?</string>
+    <string name="activate_dialog_message">ObsiMonet editará .obsidian/appearance.json para activar %1$s.\n\nPrecaución: al hacer esto se desactivarán los otros fragmentos CSS que tengas activos para evitar conflictos visuales (tus archivos .css no se borran).</string>
+    <string name="activate_dialog_confirm">Activar</string>
+
+    <!-- Palette Card -->
+    <string name="palette_card_title">Paleta de colores</string>
+    <string name="palette_card_system_label">Sistema</string>
+    <string name="palette_card_add_label">Añadir</string>
+    <string name="palette_card_apply">Aplicar paleta</string>
+    <string name="palette_card_edit">Editar</string>
+    <string name="palette_card_delete_title">¿Eliminar paleta?</string>
+    <string name="palette_card_delete_confirm">Eliminar</string>
+    <string name="palette_card_delete_cancel">Cancelar</string>
+    <string name="palette_system_subtitle">Colores dinámicos Monet de Android</string>
+
+    <!-- Image / Custom Palette Screen -->
+    <string name="image_palette_title">Paleta personalizada</string>
+    <string name="image_palette_edit_title">Editar paleta</string>
+    <string name="image_palette_choose">Desde imagen</string>
+    <string name="image_palette_choose_color">Elegir color</string>
+    <string name="image_palette_change">Cambiar</string>
+    <string name="image_palette_extracted_colors">Colores extraídos</string>
+    <string name="image_palette_tonal_palette">Paleta tonal</string>
+    <string name="image_palette_name">Nombre de la paleta</string>
+    <string name="image_palette_name_hint">Ej. Fondo actual</string>
+    <string name="image_palette_save">Guardar paleta</string>
+    <string name="image_palette_manual_apply">Aplicar</string>
+    <string name="scheme_selector_title">Esquema de color</string>
+
+    <!-- Scheme names -->
+    <string name="scheme_name_tonal_spot">Tonal Spot</string>
+    <string name="scheme_name_expressive">Expresivo</string>
+    <string name="scheme_name_vibrant">Vibrante</string>
+    <string name="scheme_name_fidelity">Fidelidad</string>
+    <string name="scheme_name_content">Contenido</string>
+    <string name="scheme_name_neutral">Neutro</string>
+    <string name="scheme_name_monochrome">Monocromo</string>
+    <string name="scheme_name_rainbow">Arcoíris</string>
+    <string name="scheme_name_fruit_salad">Frutal</string>
+
+    <!-- Settings Card -->
+    <string name="settings_card_title">Ajustes</string>
+    <string name="settings_amoled">Modo oscuro AMOLED</string>
+    <string name="settings_amoled_desc">Fondo negro puro para notas en modo oscuro</string>
+    <string name="settings_contrast_label">Contraste</string>
+    <string name="settings_contrast_standard">Estándar</string>
+    <string name="settings_contrast_medium">Medio</string>
+    <string name="settings_contrast_high">Alto</string>
+    <string name="settings_snippet_name">Nombre del fragmento</string>
+    <string name="settings_snippet_name_dialog_title">Nombre del fragmento CSS</string>
+    <string name="settings_snippet_name_dialog_hint">material-you</string>
+    <string name="settings_save">Guardar</string>
+
+    <!-- About Card -->
+    <string name="about_card_title">Acerca de ObsiMonet</string>
+    <string name="about_card_description">ObsiMonet lleva colores dinámicos Material You (Monet) nativos a tus bóvedas de Obsidian. Privada, ligera y 100% sin conexión.</string>
+    <string name="about_how_to_enable">Cómo activar</string>
+    <string name="about_github">GitHub</string>
+    <string name="about_version">Versión %1$s</string>
+
+    <!-- How To Use Sheet -->
+    <string name="guide_title">Cómo activar en Obsidian</string>
+    <string name="guide_step_1_title">1. Selecciona tu bóveda de Obsidian</string>
+    <string name="guide_step_1_desc">Elige la carpeta raíz de tu bóveda (la que contiene la carpeta oculta .obsidian).</string>
+    <string name="guide_step_2_title">2. Inyecta el fragmento Material You</string>
+    <string name="guide_step_2_desc">Pulsa «Inyectar snippet» para generar y guardar el archivo CSS dentro de .obsidian/snippets/ usando los colores dinámicos de tu teléfono o una paleta personalizada.</string>
+    <string name="guide_step_3_title">3. Actívalo en Obsidian</string>
+    <string name="guide_step_3_desc">Pulsa «Activar .css» para habilitarlo automáticamente en appearance.json, o actívalo manualmente en Obsidian → Ajustes → Apariencia → Fragmentos de CSS.</string>
+    <string name="guide_privacy_note">ObsiMonet nunca lee tus notas, no pide permiso de Internet y solo edita appearance.json si confirmas «Activar .css».</string>
+    <string name="guide_close">Entendido</string>
+</resources>

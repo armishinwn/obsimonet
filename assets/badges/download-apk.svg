@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="646" height="250" viewBox="0 0 646 250" role="img" aria-label="Download on GitHub">
+  <rect x="44" y="42" width="558" height="166" rx="22" fill="#000000" stroke="#8E8E93" stroke-width="5"/>
+  <!-- Minimalist faceted crystal / download glyph in soft Material You purple -->
+  <g transform="translate(86, 75)">
+    <path d="M46 0 L84 28 L72 92 L38 100 L10 68 L22 20 Z" fill="#7C52C4"/>
+    <path d="M46 0 L84 28 L48 52 L22 20 Z" fill="#A986E8" fill-opacity="0.45"/>
+    <path d="M46 30 L46 66 M33 54 L46 67 L59 54" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="206" y="103" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="31" font-weight="600" letter-spacing="1.2">GET IT ON</text>
+  <text x="204" y="172" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="74" font-weight="400" letter-spacing="-0.5">GitHub</text>
+</svg>
